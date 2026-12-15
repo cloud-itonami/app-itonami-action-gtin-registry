@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-action-gtin-registry-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiActionGtinRegistry",
+  "ontologySha256": "cb752d62689cd2b705ad1062a624d99cf03c7282ee16929cee3d594de8787931",
+  "ontologyMetadataSha256": "423b5eed65df3e88deb63e36d58e5bd403a4078aaecab3049684a41af1cb2159",
+  "sdkTreeSha256": "ec22301d58e15a6b9d973cf720bce1b4f4889046798d63df23150cc2f791bf22",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "edd4951ea1fcb0e6e34b3052b4db5ca785b566af388de98757fbb4bf8895dc2e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "53ec521b38cc1d381b1a525e342f79f394e4b47a3f48d2f12598762814569c4b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8f7e2fe548ec6fea72a011f43f259aee5b598ea342500ae10dcc2ccbf53fb7e8"
+    },
+    {
+      "path": "sdk/ontology/actions/captureCoverageSnapshot.ts",
+      "sha256": "d15106ec53b99a9c0e31a8efa4278765b88df439442d469c80e5d52b474c7ffe"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateBrandRegistration.ts",
+      "sha256": "1b09844681c1418d97f14333860d0f33b3aa128e2b2c31deb54e21d5b1972815"
+    },
+    {
+      "path": "sdk/ontology/actions/publishCatalogEntry.ts",
+      "sha256": "0c698315e9d67c98d087beeed3c02b8b247b5e1610c5bac85197a250d9e7ac5b"
+    },
+    {
+      "path": "sdk/ontology/actions/registerTradeItemIdentity.ts",
+      "sha256": "4b707504705c780024fffaee88e200ab904de196d26a4711235a05a82c8d33e2"
+    },
+    {
+      "path": "sdk/ontology/actions/submitQualityReview.ts",
+      "sha256": "bd973c55556e07080854fb656206fd64d31d94beade1b7546a34f35a30eacdf0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "3edd68e1582282158fed97f1aa09523b03626543e991aa41dfca79a5207592ef"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9dd33c7b51181aea6f6c8da378e8005de87951c3d887a5b9de80cc81147ff96c"
+    },
+    {
+      "path": "sdk/ontology/objects/BrandRegistryEntry.ts",
+      "sha256": "4adddea79aec14f393e3fd4fc6dabc9e4bb10b27f12c3d93bfa549cae5694430"
+    },
+    {
+      "path": "sdk/ontology/objects/CoverageSnapshot.ts",
+      "sha256": "8d1937836ea882f0c73fa499571e80774e5a34951f274f35ee36331271907e1c"
+    },
+    {
+      "path": "sdk/ontology/objects/IdentifierRegistryActor.ts",
+      "sha256": "8a0c891dc9d605d56f464828db821b28309f910237ac14a77d7051b6044b5281"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductCatalogEntry.ts",
+      "sha256": "1fba93658d4cb145f0fb074945dd3b4e9d50f26ae1e51c28074706558b64affc"
+    },
+    {
+      "path": "sdk/ontology/objects/QualityReviewRecord.ts",
+      "sha256": "000fc1dac7c83c03bae7205e02fc322bcdff7303d6039c051ebf374e1dff8eb8"
+    },
+    {
+      "path": "sdk/ontology/objects/TradeItemIdentity.ts",
+      "sha256": "26a72c4581fa12ce10a767cf04ea1a8a41a6d5c51ee668ece5af9a205d452de1"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

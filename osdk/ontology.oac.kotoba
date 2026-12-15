@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-action-gtin-registry
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.actiongtinregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-action-gtin-registry")
+  (:iri-base "https://itonami.cloud/ns/action-gtin-registry#")
+
+  (class :action-gtin-registry/TradeItemIdentity
+    (:extends [:kotoba/Resource])
+    (:implements [:action-gtin-registry/DomainGovernedArtifact])
+    (:primary-key :action-gtin-registry/entityId)
+    (:required [:action-gtin-registry/entityId :action-gtin-registry/gtinCode :action-gtin-registry/identifierFormat :action-gtin-registry/registrationStatus :action-gtin-registry/normalizedChecksum :action-gtin-registry/lastModifiedAt])
+    (:invariant "A GtinIdentifier must have a valid check digit computed per the GS1 specification for its declared format (GTIN-8, GTIN-12, GTIN-13, or GTIN")
+    (:meaning "Core value object representing a validated GTIN/JAN/UPC/EAN code with check-digit verification."))
+
+  (class :action-gtin-registry/BrandRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:action-gtin-registry/DomainGovernedArtifact])
+    (:primary-key :action-gtin-registry/entityId)
+    (:required [:action-gtin-registry/entityId :action-gtin-registry/brandName :action-gtin-registry/brandOwnerEntityId :action-gtin-registry/gs1CompanyPrefix :action-gtin-registry/isActive :action-gtin-registry/registeredAt])
+    (:invariant "A TradeItemIdentity may be associated with at most one active BrandRegistryEntry at any point in time.")
+    (:meaning "Governs the relationship between a BrandRegistryEntry and the TradeItemIdentities it owns."))
+
+  (class :action-gtin-registry/ProductCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:action-gtin-registry/DomainGovernedArtifact])
+    (:primary-key :action-gtin-registry/entityId)
+    (:required [:action-gtin-registry/entityId :action-gtin-registry/productName :action-gtin-registry/categoryCode :action-gtin-registry/catalogVersion :action-gtin-registry/isPublished :action-gtin-registry/publishedAt])
+    (:invariant "A TradeItemIdentity with registrationStatus of 'published' must have at least one QualityReviewRecord with reviewVerdict of 'pass'.")
+    (:meaning "Enforces that no TradeItemIdentity reaches published status without a passing QualityReviewRecord."))
+
+  (class :action-gtin-registry/QualityReviewRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:action-gtin-registry/DomainGovernedArtifact])
+    (:primary-key :action-gtin-registry/entityId)
+    (:required [:action-gtin-registry/entityId :action-gtin-registry/reviewScore :action-gtin-registry/reviewVerdict :action-gtin-registry/reviewerNotes :action-gtin-registry/reviewCompletedAt :action-gtin-registry/isAutomated])
+    (:invariant "An IdentifierRegistryActor with placementTier of 'edge' must have isOperational set to true and a lastHeartbeatAt within the last 60 seconds")
+    (:meaning "Defines the deployment tier and operational constraints for the IdentifierRegistryActor."))
+
+  (class :action-gtin-registry/IdentifierRegistryActor
+    (:extends [:kotoba/Resource])
+    (:implements [:action-gtin-registry/DomainGovernedArtifact])
+    (:primary-key :action-gtin-registry/entityId)
+    (:required [:action-gtin-registry/entityId :action-gtin-registry/actorDid :action-gtin-registry/actorName :action-gtin-registry/placementTier :action-gtin-registry/isOperational :action-gtin-registry/lastHeartbeatAt])
+    (:invariant "A ProductCatalogEntry's catalogVersion must be strictly greater than the catalogVersion of any prior published version for the same entityId")
+    (:meaning "Ensures monotonic versioning and idempotent publication of ProductCatalogEntry records."))
+
+  (class :action-gtin-registry/CoverageSnapshot
+    (:extends [:kotoba/Resource])
+    (:implements [:action-gtin-registry/DomainGovernedArtifact])
+    (:primary-key :action-gtin-registry/entityId)
+    (:required [:action-gtin-registry/entityId :action-gtin-registry/snapshotTimestamp :action-gtin-registry/totalIdentifiers :action-gtin-registry/publishedRatio :action-gtin-registry/activeBrandCount :action-gtin-registry/coverageByCategory])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable point-in-time snapshot measuring registry coverage across brands, categories, and identifiers."))
+
+  (relation :action-gtin-registry/brandOwnsTradeItemIdentity
+    (:from :action-gtin-registry/BrandRegistryEntry)
+    (:to :action-gtin-registry/TradeItemIdentity)
+    (:foreign-key :action-gtin-registry/entityId))
+
+  (relation :action-gtin-registry/catalogEntryContainsTradeItemIdentity
+    (:from :action-gtin-registry/ProductCatalogEntry)
+    (:to :action-gtin-registry/TradeItemIdentity)
+    (:foreign-key :action-gtin-registry/entityId))
+
+  (relation :action-gtin-registry/qualityReviewForTradeItemIdentity
+    (:from :action-gtin-registry/QualityReviewRecord)
+    (:to :action-gtin-registry/TradeItemIdentity)
+    (:foreign-key :action-gtin-registry/entityId))
+
+  (relation :action-gtin-registry/actorOperatesRegistry
+    (:from :action-gtin-registry/IdentifierRegistryActor)
+    (:to :action-gtin-registry/TradeItemIdentity)
+    (:foreign-key :action-gtin-registry/entityId))
+
+  (relation :action-gtin-registry/snapshotCoversBrandRegistry
+    (:from :action-gtin-registry/CoverageSnapshot)
+    (:to :action-gtin-registry/BrandRegistryEntry)
+    (:foreign-key :action-gtin-registry/entityId))
+
+  (action :action-gtin-registry/register-trade-item-identity
+    (:target :action-gtin-registry/TradeItemIdentity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new trade-item identity record in draft status, validates the GTIN checksum, and associates it with a brand registry entry."))
+
+  (action :action-gtin-registry/submit-quality-review
+    (:target :action-gtin-registry/QualityReviewRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates or completes a quality review for a trade-item identity, computing the review score and recording the verdict."))
+
+  (action :action-gtin-registry/publish-catalog-entry
+    (:target :action-gtin-registry/ProductCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a product catalog entry as published, incrementing its version and propagating to downstream consumers."))
+
+  (action :action-gtin-registry/deactivate-brand-registration
+    (:target :action-gtin-registry/BrandRegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets a brand registry entry to inactive status, preventing new trade-item identity associations."))
+
+  (action :action-gtin-registry/capture-coverage-snapshot
+    (:target :action-gtin-registry/CoverageSnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generates an immutable point-in-time snapshot of registry coverage metrics across all active brands and identifiers."))
+
+)
