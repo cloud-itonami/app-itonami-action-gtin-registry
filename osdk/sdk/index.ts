@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   BrandRegistryEntry,
   CoverageSnapshot,
+  RepositoryAnchor,
   IdentifierRegistryActor,
+  SekaiShushuDomain,
   ProductCatalogEntry,
   QualityReviewRecord,
   TradeItemIdentity,

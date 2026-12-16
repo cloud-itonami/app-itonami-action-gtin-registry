@@ -2,7 +2,7 @@
   "actionTypes": {
     "capture-coverage-snapshot": {
       "apiName": "capture-coverage-snapshot",
-      "description": "Generates an immutable point-in-time snapshot of registry coverage metrics across all active brands and identifiers.",
+      "description": "Captures a point-in-time coverage snapshot of registry metrics.",
       "displayName": "Capture Coverage Snapshot",
       "operations": [
         {
@@ -11,21 +11,30 @@
         }
       ],
       "parameters": {
-        "activeBrandCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ActiveBrandCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "coverageByCategory": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CoverageByCategory",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capturedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CapturedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "coverageRatio": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CoverageRatio",
           "required": false,
           "typeClasses": []
         },
@@ -118,22 +127,40 @@
             }
           }
         },
-        "publishedRatio": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PublishedRatio",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pendingReviews": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PendingReviews",
+          "required": false,
+          "typeClasses": []
+        },
+        "publishedEntries": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PublishedEntries",
           "required": true,
           "typeClasses": []
         },
-        "snapshotTimestamp": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SnapshotTimestamp",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "totalIdentifiers": {
@@ -169,7 +196,7 @@
     },
     "deactivate-brand-registration": {
       "apiName": "deactivate-brand-registration",
-      "description": "Sets a brand registry entry to inactive status, preventing new trade-item identity associations.",
+      "description": "Deactivates an active brand registry entry with a recorded reason.",
       "displayName": "Deactivate Brand Registration",
       "operations": [
         {
@@ -187,13 +214,22 @@
           "required": true,
           "typeClasses": []
         },
-        "brandOwnerEntityId": {
+        "brandOwnerCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BrandOwnerEntityId",
+          "displayName": "BrandOwnerCode",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -203,6 +239,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "deactivationReason": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeactivationReason",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -285,15 +330,6 @@
             }
           }
         },
-        "gs1CompanyPrefix": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Gs1CompanyPrefix",
-          "required": true,
-          "typeClasses": []
-        },
         "isActive": {
           "dataType": {
             "type": "boolean"
@@ -303,12 +339,30 @@
           "required": false,
           "typeClasses": []
         },
-        "registeredAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RegisteredAt",
+          "displayName": "RegistrationDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +390,7 @@
     },
     "publish-catalog-entry": {
       "apiName": "publish-catalog-entry",
-      "description": "Marks a product catalog entry as published, incrementing its version and propagating to downstream consumers.",
+      "description": "Publishes a product catalog entry from a validated trade-item identity.",
       "displayName": "Publish Catalog Entry",
       "operations": [
         {
@@ -345,21 +399,21 @@
         }
       ],
       "parameters": {
-        "catalogVersion": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "CatalogVersion",
-          "required": true,
-          "typeClasses": []
-        },
-        "categoryCode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CategoryCode",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "catalogCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CatalogCategory",
           "required": true,
           "typeClasses": []
         },
@@ -461,12 +515,21 @@
           "required": false,
           "typeClasses": []
         },
-        "productName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProductName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationVersion": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PublicationVersion",
           "required": true,
           "typeClasses": []
         },
@@ -476,6 +539,24 @@
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceAdapter": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceAdapter",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +584,7 @@
     },
     "register-trade-item-identity": {
       "apiName": "register-trade-item-identity",
-      "description": "Creates a new trade-item identity record in draft status, validates the GTIN checksum, and associates it with a brand registry entry.",
+      "description": "Registers a new GTIN/JAN/UPC/EAN trade-item identity with normalization and validation.",
       "displayName": "Register Trade Item Identity",
       "operations": [
         {
@@ -512,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -619,21 +709,30 @@
           "required": true,
           "typeClasses": []
         },
-        "lastModifiedAt": {
+        "isValidated": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsValidated",
+          "required": false,
+          "typeClasses": []
+        },
+        "normalizedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastModifiedAt",
-          "required": false,
+          "displayName": "NormalizedAt",
+          "required": true,
           "typeClasses": []
         },
-        "normalizedChecksum": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NormalizedChecksum",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -643,7 +742,16 @@
           },
           "description": "",
           "displayName": "RegistrationStatus",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +778,7 @@
     },
     "submit-quality-review": {
       "apiName": "submit-quality-review",
-      "description": "Initiates or completes a quality review for a trade-item identity, computing the review score and recording the verdict.",
+      "description": "Submits a quality review for a trade-item identity with scoring and notes.",
       "displayName": "Submit Quality Review",
       "operations": [
         {
@@ -679,6 +787,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -768,48 +885,66 @@
             }
           }
         },
-        "isAutomated": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsAutomated",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "reviewCompletedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ReviewCompletedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "reviewScore": {
+        "qualityScore": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ReviewScore",
-          "required": true,
+          "displayName": "QualityScore",
+          "required": false,
           "typeClasses": []
         },
-        "reviewVerdict": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewVerdict",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "reviewerNotes": {
+        "reviewNotes": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewerNotes",
+          "displayName": "ReviewNotes",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "reviewTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReviewTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "reviewerId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewerId",
           "required": true,
           "typeClasses": []
         },
@@ -838,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-action-gtin-registry under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BrandRegistryEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,20 +1084,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "tradeItemIdentities",
-          "cardinality": "MANY",
-          "displayName": "tradeItemIdentities",
-          "linkTypeRid": "ri.BrandRegistryEntry.brand-owns-trade-item-identity.TradeItemIdentity",
+          "apiName": "brandEntry",
+          "cardinality": "ONE",
+          "displayName": "brandEntry",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TradeItemIdentity.trade-item-has-brand.BrandRegistryEntry",
           "objectTypeApiName": "TradeItemIdentity",
           "status": "ACTIVE"
         },
         {
-          "apiName": "snapshot",
+          "apiName": "brandEntryRef4",
           "cardinality": "ONE",
-          "displayName": "snapshot",
+          "displayName": "brandEntryRef4",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CoverageSnapshot.snapshot-covers-brand-registry.BrandRegistryEntry",
-          "objectTypeApiName": "CoverageSnapshot",
+          "linkTypeRid": "ri.ProductCatalogEntry.catalog-entry-belongs-to-brand.BrandRegistryEntry",
+          "objectTypeApiName": "ProductCatalogEntry",
           "status": "ACTIVE"
         }
       ],
@@ -978,7 +1106,7 @@
         "aliases": [],
         "apiName": "BrandRegistryEntry",
         "datasources": [],
-        "description": "A registered brand entity that owns or is associated with one or more trade-item identities.",
+        "description": "A brand-level registration record linking trade-item identities to a brand owner.",
         "displayName": "Brand Registry Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1000,12 +1128,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "brandOwnerEntityId": {
+          "brandOwnerCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BrandOwnerEntityId",
-            "rid": "ri.BrandRegistryEntry.brandOwnerEntityId",
+            "displayName": "BrandOwnerCode",
+            "rid": "ri.BrandRegistryEntry.brandOwnerCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BrandRegistryEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1018,6 +1158,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.BrandRegistryEntry.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deactivationReason": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeactivationReason",
+            "rid": "ri.BrandRegistryEntry.deactivationReason",
             "status": {
               "type": "active"
             },
@@ -1072,18 +1224,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gs1CompanyPrefix": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Gs1CompanyPrefix",
-            "rid": "ri.BrandRegistryEntry.gs1CompanyPrefix",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isActive": {
             "dataType": {
               "type": "boolean"
@@ -1096,12 +1236,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BrandRegistryEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RegisteredAt",
-            "rid": "ri.BrandRegistryEntry.registeredAt",
+            "displayName": "RegistrationDate",
+            "rid": "ri.BrandRegistryEntry.registrationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BrandRegistryEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1142,28 +1306,19 @@
     "CoverageSnapshot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "coveredBrandEntries",
-          "cardinality": "MANY",
-          "displayName": "coveredBrandEntries",
-          "linkTypeRid": "ri.CoverageSnapshot.snapshot-covers-brand-registry.BrandRegistryEntry",
-          "objectTypeApiName": "BrandRegistryEntry",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
         "apiName": "CoverageSnapshot",
         "datasources": [],
-        "description": "An immutable point-in-time snapshot measuring registry coverage across brands, categories, and identifiers.",
+        "description": "A point-in-time snapshot of registry coverage metrics across identifiers and catalog entries.",
         "displayName": "Coverage Snapshot",
         "icon": {
           "color": "#2D72D2",
@@ -1173,24 +1328,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activeBrandCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ActiveBrandCount",
-            "rid": "ri.CoverageSnapshot.activeBrandCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoverageSnapshot.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "coverageByCategory": {
+          "capturedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "CoverageByCategory",
-            "rid": "ri.CoverageSnapshot.coverageByCategory",
+            "displayName": "CapturedAt",
+            "rid": "ri.CoverageSnapshot.capturedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageRatio": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CoverageRatio",
+            "rid": "ri.CoverageSnapshot.coverageRatio",
             "status": {
               "type": "active"
             },
@@ -1257,24 +1424,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishedRatio": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PublishedRatio",
-            "rid": "ri.CoverageSnapshot.publishedRatio",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoverageSnapshot.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapshotTimestamp": {
+          "pendingReviews": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "SnapshotTimestamp",
-            "rid": "ri.CoverageSnapshot.snapshotTimestamp",
+            "displayName": "PendingReviews",
+            "rid": "ri.CoverageSnapshot.pendingReviews",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publishedEntries": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PublishedEntries",
+            "rid": "ri.CoverageSnapshot.publishedEntries",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoverageSnapshot.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1327,7 +1518,7 @@
     "IdentifierRegistryActor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1336,10 +1527,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "managedTradeItemIdentities",
+          "apiName": "managedTradeItems",
           "cardinality": "MANY",
-          "displayName": "managedTradeItemIdentities",
-          "linkTypeRid": "ri.IdentifierRegistryActor.actor-operates-registry.TradeItemIdentity",
+          "displayName": "managedTradeItems",
+          "linkTypeRid": "ri.IdentifierRegistryActor.actor-manages-trade-item.TradeItemIdentity",
           "objectTypeApiName": "TradeItemIdentity",
           "status": "ACTIVE"
         }
@@ -1348,7 +1539,7 @@
         "aliases": [],
         "apiName": "IdentifierRegistryActor",
         "datasources": [],
-        "description": "The governed actor entity that owns and orchestrates registration, normalization, and publication workflows for trade-item identities.",
+        "description": "The governed actor responsible for registration, normalization, and lifecycle management of trade-item identities.",
         "displayName": "Identifier Registry Actor",
         "icon": {
           "color": "#2D72D2",
@@ -1358,24 +1549,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "actorDid": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ActorDid",
-            "rid": "ri.IdentifierRegistryActor.actorDid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "actorName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ActorName",
             "rid": "ri.IdentifierRegistryActor.actorName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IdentifierRegistryActor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1442,36 +1633,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOperational": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsOperational",
-            "rid": "ri.IdentifierRegistryActor.isOperational",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastHeartbeatAt": {
+          "lastActiveAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastHeartbeatAt",
-            "rid": "ri.IdentifierRegistryActor.lastHeartbeatAt",
+            "displayName": "LastActiveAt",
+            "rid": "ri.IdentifierRegistryActor.lastActiveAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "placementTier": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlacementTier",
-            "rid": "ri.IdentifierRegistryActor.placementTier",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IdentifierRegistryActor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IdentifierRegistryActor.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.IdentifierRegistryActor.statusLabel",
             "status": {
               "type": "active"
             },
@@ -1512,7 +1715,7 @@
     "ProductCatalogEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1521,11 +1724,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "tradeItemIdentities",
-          "cardinality": "MANY",
-          "displayName": "tradeItemIdentities",
-          "linkTypeRid": "ri.ProductCatalogEntry.catalog-entry-contains-trade-item-identity.TradeItemIdentity",
+          "apiName": "tradeItem",
+          "cardinality": "ONE",
+          "displayName": "tradeItem",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TradeItemIdentity.trade-item-has-catalog-entry.ProductCatalogEntry",
           "objectTypeApiName": "TradeItemIdentity",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "catalogEntries",
+          "cardinality": "MANY",
+          "displayName": "catalogEntries",
+          "linkTypeRid": "ri.ProductCatalogEntry.catalog-entry-belongs-to-brand.BrandRegistryEntry",
+          "objectTypeApiName": "BrandRegistryEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1533,7 +1745,7 @@
         "aliases": [],
         "apiName": "ProductCatalogEntry",
         "datasources": [],
-        "description": "A catalog-level product record that aggregates trade-item identities under a brand and category taxonomy.",
+        "description": "A published catalog entry representing a trade item identity in the product catalog.",
         "displayName": "Product Catalog Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1543,24 +1755,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "catalogVersion": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CatalogVersion",
-            "rid": "ri.ProductCatalogEntry.catalogVersion",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProductCatalogEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "categoryCode": {
+          "catalogCategory": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CategoryCode",
-            "rid": "ri.ProductCatalogEntry.categoryCode",
+            "displayName": "CatalogCategory",
+            "rid": "ri.ProductCatalogEntry.catalogCategory",
             "status": {
               "type": "active"
             },
@@ -1639,12 +1851,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "productName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProductName",
-            "rid": "ri.ProductCatalogEntry.productName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProductCatalogEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationVersion": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PublicationVersion",
+            "rid": "ri.ProductCatalogEntry.publicationVersion",
             "status": {
               "type": "active"
             },
@@ -1657,6 +1881,30 @@
             },
             "displayName": "PublishedAt",
             "rid": "ri.ProductCatalogEntry.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProductCatalogEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceAdapter": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceAdapter",
+            "rid": "ri.ProductCatalogEntry.sourceAdapter",
             "status": {
               "type": "active"
             },
@@ -1697,7 +1945,7 @@
     "QualityReviewRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1706,10 +1954,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "reviewedTradeItemIdentity",
-          "cardinality": "MANY",
-          "displayName": "reviewedTradeItemIdentity",
-          "linkTypeRid": "ri.QualityReviewRecord.quality-review-for-trade-item-identity.TradeItemIdentity",
+          "apiName": "tradeItem",
+          "cardinality": "ONE",
+          "displayName": "tradeItem",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TradeItemIdentity.trade-item-has-quality-review.QualityReviewRecord",
           "objectTypeApiName": "TradeItemIdentity",
           "status": "ACTIVE"
         }
@@ -1718,7 +1967,7 @@
         "aliases": [],
         "apiName": "QualityReviewRecord",
         "datasources": [],
-        "description": "A quality-assurance review artifact that tracks the validation and approval state of a trade-item identity submission.",
+        "description": "A quality review record for a trade-item identity submission.",
         "displayName": "Quality Review Record",
         "icon": {
           "color": "#2D72D2",
@@ -1728,6 +1977,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.QualityReviewRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1788,60 +2049,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAutomated": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsAutomated",
-            "rid": "ri.QualityReviewRecord.isAutomated",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.QualityReviewRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewCompletedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ReviewCompletedAt",
-            "rid": "ri.QualityReviewRecord.reviewCompletedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reviewScore": {
+          "qualityScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ReviewScore",
-            "rid": "ri.QualityReviewRecord.reviewScore",
+            "displayName": "QualityScore",
+            "rid": "ri.QualityReviewRecord.qualityScore",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewVerdict": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewVerdict",
-            "rid": "ri.QualityReviewRecord.reviewVerdict",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.QualityReviewRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewerNotes": {
+          "reviewNotes": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewerNotes",
-            "rid": "ri.QualityReviewRecord.reviewerNotes",
+            "displayName": "ReviewNotes",
+            "rid": "ri.QualityReviewRecord.reviewNotes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewStatus",
+            "rid": "ri.QualityReviewRecord.reviewStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReviewTimestamp",
+            "rid": "ri.QualityReviewRecord.reviewTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewerId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewerId",
+            "rid": "ri.QualityReviewRecord.reviewerId",
             "status": {
               "type": "active"
             },
@@ -1882,7 +2167,7 @@
     "TradeItemIdentity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1891,39 +2176,54 @@
       },
       "linkTypes": [
         {
-          "apiName": "owningBrand",
-          "cardinality": "ONE",
-          "displayName": "owningBrand",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BrandRegistryEntry.brand-owns-trade-item-identity.TradeItemIdentity",
+          "apiName": "tradeItemIds",
+          "cardinality": "MANY",
+          "displayName": "tradeItemIds",
+          "linkTypeRid": "ri.TradeItemIdentity.trade-item-has-brand.BrandRegistryEntry",
           "objectTypeApiName": "BrandRegistryEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "catalogEntry",
-          "cardinality": "ONE",
-          "displayName": "catalogEntry",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ProductCatalogEntry.catalog-entry-contains-trade-item-identity.TradeItemIdentity",
+          "apiName": "catalogEntries",
+          "cardinality": "MANY",
+          "displayName": "catalogEntries",
+          "linkTypeRid": "ri.TradeItemIdentity.trade-item-has-catalog-entry.ProductCatalogEntry",
           "objectTypeApiName": "ProductCatalogEntry",
           "status": "ACTIVE"
         },
         {
           "apiName": "qualityReviews",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "qualityReviews",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.QualityReviewRecord.quality-review-for-trade-item-identity.TradeItemIdentity",
+          "linkTypeRid": "ri.TradeItemIdentity.trade-item-has-quality-review.QualityReviewRecord",
           "objectTypeApiName": "QualityReviewRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "operatingActor",
+          "apiName": "managingActor",
           "cardinality": "ONE",
-          "displayName": "operatingActor",
+          "displayName": "managingActor",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IdentifierRegistryActor.actor-operates-registry.TradeItemIdentity",
+          "linkTypeRid": "ri.IdentifierRegistryActor.actor-manages-trade-item.TradeItemIdentity",
           "objectTypeApiName": "IdentifierRegistryActor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.action-gtin-registry-to-repository-anchor.TradeItemIdentity",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.action-gtin-registry-to-canonical-parent.TradeItemIdentity",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1931,7 +2231,7 @@
         "aliases": [],
         "apiName": "TradeItemIdentity",
         "datasources": [],
-        "description": "A governed GTIN/JAN/UPC/EAN identifier record representing a single trade-item identity within the registry.",
+        "description": "A governed GTIN/JAN/UPC/EAN identifier record with normalization state and registry lifecycle.",
         "displayName": "Trade Item Identity",
         "icon": {
           "color": "#2D72D2",
@@ -1941,6 +2241,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TradeItemIdentity.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2025,24 +2337,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModifiedAt": {
+          "isValidated": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastModifiedAt",
-            "rid": "ri.TradeItemIdentity.lastModifiedAt",
+            "displayName": "IsValidated",
+            "rid": "ri.TradeItemIdentity.isValidated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "normalizedChecksum": {
+          "normalizedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "NormalizedAt",
+            "rid": "ri.TradeItemIdentity.normalizedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NormalizedChecksum",
-            "rid": "ri.TradeItemIdentity.normalizedChecksum",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TradeItemIdentity.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2055,6 +2379,18 @@
             },
             "displayName": "RegistrationStatus",
             "rid": "ri.TradeItemIdentity.registrationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TradeItemIdentity.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2091,54 +2427,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "actionGtinRegistryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "actionGtinRegistryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.action-gtin-registry-to-repository-anchor.TradeItemIdentity",
+          "objectTypeApiName": "TradeItemIdentity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "actionGtinRegistryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "actionGtinRegistryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.action-gtin-registry-to-canonical-parent.TradeItemIdentity",
+          "objectTypeApiName": "TradeItemIdentity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiActionGtinRegistry",
-    "description": "Ontology for governed GTIN/JAN/UPC/EAN trade-item identity registration, normalization, quality review, and publication workflows within the Itonami commerce platform.",
+    "description": "Ontology for governed GTIN/JAN/UPC/EAN trade-item identity registration, normalization, quality review, and catalog publication workflows.",
     "displayName": "Governed Product-Identity Registry",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-action-gtin-registry-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-action-gtin-registry under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objTradeItemIdentity = defineObject({
   apiName: "TradeItemIdentity",
   displayName: "Trade Item Identity",
   pluralDisplayName: "Trade Item Identitys",
-  description: "A governed GTIN/JAN/UPC/EAN identifier record representing a single trade-item identity within the registry.",
+  description: "A governed GTIN/JAN/UPC/EAN identifier record with normalization state and registry lifecycle.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,13 +136,16 @@ export const objTradeItemIdentity = defineObject({
     entityId: str(),
     gtinCode: str(),
     identifierFormat: str(),
+    normalizedAt: ts(),
     registrationStatus: str(),
-    normalizedChecksum: str(),
-    lastModifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isValidated: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +155,24 @@ export const objBrandRegistryEntry = defineObject({
   apiName: "BrandRegistryEntry",
   displayName: "Brand Registry Entry",
   pluralDisplayName: "Brand Registry Entrys",
-  description: "A registered brand entity that owns or is associated with one or more trade-item identities.",
+  description: "A brand-level registration record linking trade-item identities to a brand owner.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     brandName: str(),
-    brandOwnerEntityId: str(),
-    gs1CompanyPrefix: str(),
+    brandOwnerCode: str(),
+    registrationDate: ts(),
     isActive: bool(),
-    registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    deactivationReason: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +182,24 @@ export const objProductCatalogEntry = defineObject({
   apiName: "ProductCatalogEntry",
   displayName: "Product Catalog Entry",
   pluralDisplayName: "Product Catalog Entrys",
-  description: "A catalog-level product record that aggregates trade-item identities under a brand and category taxonomy.",
+  description: "A published catalog entry representing a trade item identity in the product catalog.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    productName: str(),
-    categoryCode: str(),
-    catalogVersion: int(),
-    isPublished: bool(),
+    catalogCategory: str(),
     publishedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    publicationVersion: int(),
+    isPublished: bool(),
+    sourceAdapter: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,45 +209,24 @@ export const objQualityReviewRecord = defineObject({
   apiName: "QualityReviewRecord",
   displayName: "Quality Review Record",
   pluralDisplayName: "Quality Review Records",
-  description: "A quality-assurance review artifact that tracks the validation and approval state of a trade-item identity submission.",
+  description: "A quality review record for a trade-item identity submission.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    reviewScore: dbl(),
-    reviewVerdict: str(),
-    reviewerNotes: str(),
-    reviewCompletedAt: ts(),
-    isAutomated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objIdentifierRegistryActor = defineObject({
-  apiName: "IdentifierRegistryActor",
-  displayName: "Identifier Registry Actor",
-  pluralDisplayName: "Identifier Registry Actors",
-  description: "The governed actor entity that owns and orchestrates registration, normalization, and publication workflows for trade-item identities.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    actorDid: str(),
-    actorName: str(),
-    placementTier: str(),
-    isOperational: bool(),
-    lastHeartbeatAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    reviewStatus: str(),
+    reviewerId: str(),
+    reviewTimestamp: ts(),
+    qualityScore: dbl(),
+    reviewNotes: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,84 +236,103 @@ export const objCoverageSnapshot = defineObject({
   apiName: "CoverageSnapshot",
   displayName: "Coverage Snapshot",
   pluralDisplayName: "Coverage Snapshots",
-  description: "An immutable point-in-time snapshot measuring registry coverage across brands, categories, and identifiers.",
+  description: "A point-in-time snapshot of registry coverage metrics across identifiers and catalog entries.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    snapshotTimestamp: ts(),
+    capturedAt: ts(),
     totalIdentifiers: int(),
-    publishedRatio: dbl(),
-    activeBrandCount: int(),
-    coverageByCategory: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    publishedEntries: int(),
+    coverageRatio: dbl(),
+    pendingReviews: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkBrandOwnsTradeItemIdentity = defineLink({
-  apiName: "brandOwnsTradeItemIdentity",
+export const objIdentifierRegistryActor = defineObject({
+  apiName: "IdentifierRegistryActor",
+  displayName: "Identifier Registry Actor",
+  pluralDisplayName: "Identifier Registry Actors",
+  description: "The governed actor responsible for registration, normalization, and lifecycle management of trade-item identities.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    actorName: str(),
+    lastActiveAt: ts(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkTradeItemHasBrand = defineLink({
+  apiName: "tradeItemHasBrand",
   one: {
+    object: objTradeItemIdentity,
+    metadata: {
+      apiName: "tradeItemIds",
+      displayName: "tradeItemIds",
+      pluralDisplayName: "tradeItemIds",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objBrandRegistryEntry,
     metadata: {
-      apiName: "tradeItemIdentities",
-      displayName: "tradeItemIdentities",
-      pluralDisplayName: "tradeItemIdentities",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objTradeItemIdentity,
-    metadata: {
-      apiName: "owningBrand",
-      displayName: "owningBrand",
-      pluralDisplayName: "owningBrand",
+      apiName: "brandEntry",
+      displayName: "brandEntry",
+      pluralDisplayName: "brandEntry",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCatalogEntryContainsTradeItemIdentity = defineLink({
-  apiName: "catalogEntryContainsTradeItemIdentity",
+export const linkTradeItemHasCatalogEntry = defineLink({
+  apiName: "tradeItemHasCatalogEntry",
   one: {
+    object: objTradeItemIdentity,
+    metadata: {
+      apiName: "catalogEntries",
+      displayName: "catalogEntries",
+      pluralDisplayName: "catalogEntries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objProductCatalogEntry,
     metadata: {
-      apiName: "tradeItemIdentities",
-      displayName: "tradeItemIdentities",
-      pluralDisplayName: "tradeItemIdentities",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objTradeItemIdentity,
-    metadata: {
-      apiName: "catalogEntry",
-      displayName: "catalogEntry",
-      pluralDisplayName: "catalogEntry",
+      apiName: "tradeItem",
+      displayName: "tradeItem",
+      pluralDisplayName: "tradeItem",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkQualityReviewForTradeItemIdentity = defineLink({
-  apiName: "qualityReviewForTradeItemIdentity",
+export const linkTradeItemHasQualityReview = defineLink({
+  apiName: "tradeItemHasQualityReview",
   one: {
-    object: objQualityReviewRecord,
-    metadata: {
-      apiName: "reviewedTradeItemIdentity",
-      displayName: "reviewedTradeItemIdentity",
-      pluralDisplayName: "reviewedTradeItemIdentity",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objTradeItemIdentity,
     metadata: {
       apiName: "qualityReviews",
@@ -290,85 +341,121 @@ export const linkQualityReviewForTradeItemIdentity = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkActorOperatesRegistry = defineLink({
-  apiName: "actorOperatesRegistry",
-  one: {
-    object: objIdentifierRegistryActor,
-    metadata: {
-      apiName: "managedTradeItemIdentities",
-      displayName: "managedTradeItemIdentities",
-      pluralDisplayName: "managedTradeItemIdentities",
-      visibility: "NORMAL",
-    },
-  },
   toMany: {
-    object: objTradeItemIdentity,
+    object: objQualityReviewRecord,
     metadata: {
-      apiName: "operatingActor",
-      displayName: "operatingActor",
-      pluralDisplayName: "operatingActor",
+      apiName: "tradeItem",
+      displayName: "tradeItem",
+      pluralDisplayName: "tradeItem",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSnapshotCoversBrandRegistry = defineLink({
-  apiName: "snapshotCoversBrandRegistry",
+export const linkCatalogEntryBelongsToBrand = defineLink({
+  apiName: "catalogEntryBelongsToBrand",
   one: {
-    object: objCoverageSnapshot,
+    object: objProductCatalogEntry,
     metadata: {
-      apiName: "coveredBrandEntries",
-      displayName: "coveredBrandEntries",
-      pluralDisplayName: "coveredBrandEntries",
+      apiName: "catalogEntries",
+      displayName: "catalogEntries",
+      pluralDisplayName: "catalogEntries",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objBrandRegistryEntry,
     metadata: {
-      apiName: "snapshot",
-      displayName: "snapshot",
-      pluralDisplayName: "snapshot",
+      apiName: "brandEntryRef4",
+      displayName: "brandEntryRef4",
+      pluralDisplayName: "brandEntryRef4",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkActorManagesTradeItem = defineLink({
+  apiName: "actorManagesTradeItem",
+  one: {
+    object: objIdentifierRegistryActor,
+    metadata: {
+      apiName: "managedTradeItems",
+      displayName: "managedTradeItems",
+      pluralDisplayName: "managedTradeItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTradeItemIdentity,
+    metadata: {
+      apiName: "managingActor",
+      displayName: "managingActor",
+      pluralDisplayName: "managingActor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "actionGtinRegistryToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "actionGtinRegistryGovernedRecords",
+      displayName: "actionGtinRegistryGovernedRecords",
+      pluralDisplayName: "actionGtinRegistryGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTradeItemIdentity,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "actionGtinRegistryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "actionGtinRegistryDomainItems",
+      displayName: "actionGtinRegistryDomainItems",
+      pluralDisplayName: "actionGtinRegistryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTradeItemIdentity,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterTradeItemIdentity = defineCreateObjectAction({
   objectType: objTradeItemIdentity,
   apiName: "register-trade-item-identity",
   displayName: "Register Trade Item Identity",
-  description: "Creates a new trade-item identity record in draft status, validates the GTIN checksum, and associates it with a brand registry entry.",
+  description: "Registers a new GTIN/JAN/UPC/EAN trade-item identity with normalization and validation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     gtinCode: reqStr(),
     identifierFormat: reqStr(),
-    registrationStatus: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSubmitQualityReview = defineCreateObjectAction({
-  objectType: objQualityReviewRecord,
-  apiName: "submit-quality-review",
-  displayName: "Submit Quality Review",
-  description: "Initiates or completes a quality review for a trade-item identity, computing the review score and recording the verdict.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    reviewScore: reqDbl(),
-    reviewVerdict: reqStr(),
-    reviewerNotes: reqStr(),
+    normalizedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,13 +468,32 @@ export const actionPublishCatalogEntry = defineCreateObjectAction({
   objectType: objProductCatalogEntry,
   apiName: "publish-catalog-entry",
   displayName: "Publish Catalog Entry",
-  description: "Marks a product catalog entry as published, incrementing its version and propagating to downstream consumers.",
+  description: "Publishes a product catalog entry from a validated trade-item identity.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    productName: reqStr(),
-    categoryCode: reqStr(),
-    catalogVersion: reqInt(),
+    catalogCategory: reqStr(),
+    publishedAt: reqTs(),
+    publicationVersion: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSubmitQualityReview = defineCreateObjectAction({
+  objectType: objQualityReviewRecord,
+  apiName: "submit-quality-review",
+  displayName: "Submit Quality Review",
+  description: "Submits a quality review for a trade-item identity with scoring and notes.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    reviewStatus: reqStr(),
+    reviewerId: reqStr(),
+    reviewTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,13 +506,13 @@ export const actionDeactivateBrandRegistration = defineCreateObjectAction({
   objectType: objBrandRegistryEntry,
   apiName: "deactivate-brand-registration",
   displayName: "Deactivate Brand Registration",
-  description: "Sets a brand registry entry to inactive status, preventing new trade-item identity associations.",
+  description: "Deactivates an active brand registry entry with a recorded reason.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     brandName: reqStr(),
-    brandOwnerEntityId: reqStr(),
-    gs1CompanyPrefix: reqStr(),
+    brandOwnerCode: reqStr(),
+    registrationDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +525,13 @@ export const actionCaptureCoverageSnapshot = defineCreateObjectAction({
   objectType: objCoverageSnapshot,
   apiName: "capture-coverage-snapshot",
   displayName: "Capture Coverage Snapshot",
-  description: "Generates an immutable point-in-time snapshot of registry coverage metrics across all active brands and identifiers.",
+  description: "Captures a point-in-time coverage snapshot of registry metrics.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    snapshotTimestamp: reqTs(),
+    capturedAt: reqTs(),
     totalIdentifiers: reqInt(),
-    publishedRatio: reqDbl(),
+    publishedEntries: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

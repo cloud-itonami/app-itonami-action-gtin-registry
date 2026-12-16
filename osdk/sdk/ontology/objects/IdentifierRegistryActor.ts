@@ -17,36 +17,37 @@ import type {
 
 export namespace IdentifierRegistryActor {
   export type PropertyKeys =
-    | 'actorDid'
     | 'actorName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastHeartbeatAt'
-    | 'placementTier'
+    | 'lastActiveAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly managedTradeItemIdentities: TradeItemIdentity.ObjectSet;
+    readonly managedTradeItems: TradeItemIdentity.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorDid'
-     */
-    readonly actorDid: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ActorName'
      */
     readonly actorName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +81,27 @@ export namespace IdentifierRegistryActor {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'LastActiveAt'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly lastActiveAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastHeartbeatAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastHeartbeatAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlacementTier'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly placementTier: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +144,7 @@ export interface IdentifierRegistryActor extends $ObjectTypeDefinition {
     strictProps: IdentifierRegistryActor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IdentifierRegistryActor';
-    description: 'The governed actor entity that owns and orchestrates registration, normalization, and publication workflows for trade-item identities.';
+    description: 'The governed actor responsible for registration, normalization, and lifecycle management of trade-item identities.';
     displayName: 'Identifier Registry Actor';
     icon: {
       type: 'blueprint';
@@ -146,13 +153,13 @@ export interface IdentifierRegistryActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      managedTradeItemIdentities: $ObjectMetadata.Link<TradeItemIdentity, true>;
+      managedTradeItems: $ObjectMetadata.Link<TradeItemIdentity, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +168,15 @@ export interface IdentifierRegistryActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorDid'
-       */
-      actorDid: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ActorName'
        */
       actorName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +210,27 @@ export interface IdentifierRegistryActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'LastActiveAt'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastActiveAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastHeartbeatAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastHeartbeatAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlacementTier'
+       *   display name: 'RepositoryAnchorId'
        */
-      placementTier: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

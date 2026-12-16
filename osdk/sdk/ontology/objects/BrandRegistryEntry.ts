@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TradeItemIdentity } from './TradeItemIdentity.js';
-import type { CoverageSnapshot } from './CoverageSnapshot.js';
+import type { ProductCatalogEntry } from './ProductCatalogEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,21 +19,24 @@ import type {
 export namespace BrandRegistryEntry {
   export type PropertyKeys =
     | 'brandName'
-    | 'brandOwnerEntityId'
+    | 'brandOwnerCode'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deactivationReason'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'gs1CompanyPrefix'
     | 'isActive'
-    | 'registeredAt'
+    | 'ontologyVerificationState'
+    | 'registrationDate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly snapshot: $SingleLinkAccessor<CoverageSnapshot>;
-    readonly tradeItemIdentities: TradeItemIdentity.ObjectSet;
+    readonly brandEntry: $SingleLinkAccessor<TradeItemIdentity>;
+    readonly brandEntryRef4: $SingleLinkAccessor<ProductCatalogEntry>;
   }
 
   export interface Props {
@@ -46,15 +49,27 @@ export namespace BrandRegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'BrandOwnerEntityId'
+     *   display name: 'BrandOwnerCode'
      */
-    readonly brandOwnerEntityId: $PropType['string'] | undefined;
+    readonly brandOwnerCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeactivationReason'
+     */
+    readonly deactivationReason: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +97,27 @@ export namespace BrandRegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'Gs1CompanyPrefix'
-     */
-    readonly gs1CompanyPrefix: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsActive'
      */
     readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationDate'
+     */
+    readonly registrationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface BrandRegistryEntry extends $ObjectTypeDefinition {
     strictProps: BrandRegistryEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BrandRegistryEntry';
-    description: 'A registered brand entity that owns or is associated with one or more trade-item identities.';
+    description: 'A brand-level registration record linking trade-item identities to a brand owner.';
     displayName: 'Brand Registry Entry';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface BrandRegistryEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      snapshot: $ObjectMetadata.Link<CoverageSnapshot, false>;
-      tradeItemIdentities: $ObjectMetadata.Link<TradeItemIdentity, true>;
+      brandEntry: $ObjectMetadata.Link<TradeItemIdentity, false>;
+      brandEntryRef4: $ObjectMetadata.Link<ProductCatalogEntry, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,15 +191,27 @@ export interface BrandRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BrandOwnerEntityId'
+       *   display name: 'BrandOwnerCode'
        */
-      brandOwnerEntityId: $PropertyDef<'string', 'nullable', 'single'>;
+      brandOwnerCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeactivationReason'
+       */
+      deactivationReason: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +239,27 @@ export interface BrandRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Gs1CompanyPrefix'
-       */
-      gs1CompanyPrefix: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsActive'
        */
       isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationDate'
+       */
+      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

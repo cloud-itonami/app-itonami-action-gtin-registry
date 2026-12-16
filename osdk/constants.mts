@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.actiongtinregistry" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiActionGtinRegistry" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Governed Product-Identity Registry" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for governed GTIN/JAN/UPC/EAN trade-item identity registration, normalization, quality review, and publication workflows within the Itonami commerce platform." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for governed GTIN/JAN/UPC/EAN trade-item identity registration, normalization, quality review, and catalog publication workflows." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "actionGtinRegistryToRepositoryAnchor",
+    "fromObject": "TradeItemIdentity",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "actionGtinRegistryToCanonicalParent",
+    "fromObject": "TradeItemIdentity",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
 export const SDK_PACKAGE_NAME = "@itonami/action-gtin-registry-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -21,20 +43,20 @@ export const OBJECT_TYPE_PRIMARY_KEYS = {
   "BrandRegistryEntry": "entityId",
   "ProductCatalogEntry": "entityId",
   "QualityReviewRecord": "entityId",
-  "IdentifierRegistryActor": "entityId",
-  "CoverageSnapshot": "entityId"
+  "CoverageSnapshot": "entityId",
+  "IdentifierRegistryActor": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "register-trade-item-identity": {
     "objectType": "TradeItemIdentity",
     "primaryKey": "entityId"
   },
-  "submit-quality-review": {
-    "objectType": "QualityReviewRecord",
-    "primaryKey": "entityId"
-  },
   "publish-catalog-entry": {
     "objectType": "ProductCatalogEntry",
+    "primaryKey": "entityId"
+  },
+  "submit-quality-review": {
+    "objectType": "QualityReviewRecord",
     "primaryKey": "entityId"
   },
   "deactivate-brand-registration": {

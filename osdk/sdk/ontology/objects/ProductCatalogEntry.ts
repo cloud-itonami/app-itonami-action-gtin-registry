@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TradeItemIdentity } from './TradeItemIdentity.js';
+import type { BrandRegistryEntry } from './BrandRegistryEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +18,40 @@ import type {
 
 export namespace ProductCatalogEntry {
   export type PropertyKeys =
-    | 'catalogVersion'
-    | 'categoryCode'
+    | 'canonicalTargetId'
+    | 'catalogCategory'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPublished'
-    | 'productName'
+    | 'ontologyVerificationState'
+    | 'publicationVersion'
     | 'publishedAt'
+    | 'repositoryAnchorId'
+    | 'sourceAdapter'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly tradeItemIdentities: TradeItemIdentity.ObjectSet;
+    readonly catalogEntries: BrandRegistryEntry.ObjectSet;
+    readonly tradeItem: $SingleLinkAccessor<TradeItemIdentity>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogVersion'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogVersion: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CategoryCode'
+     *   display name: 'CatalogCategory'
      */
-    readonly categoryCode: $PropType['string'] | undefined;
+    readonly catalogCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +91,33 @@ export namespace ProductCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'ProductName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly productName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationVersion'
+     */
+    readonly publicationVersion: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceAdapter'
+     */
+    readonly sourceAdapter: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface ProductCatalogEntry extends $ObjectTypeDefinition {
     strictProps: ProductCatalogEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProductCatalogEntry';
-    description: 'A catalog-level product record that aggregates trade-item identities under a brand and category taxonomy.';
+    description: 'A published catalog entry representing a trade item identity in the product catalog.';
     displayName: 'Product Catalog Entry';
     icon: {
       type: 'blueprint';
@@ -146,13 +169,14 @@ export interface ProductCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      tradeItemIdentities: $ObjectMetadata.Link<TradeItemIdentity, true>;
+      catalogEntries: $ObjectMetadata.Link<BrandRegistryEntry, true>;
+      tradeItem: $ObjectMetadata.Link<TradeItemIdentity, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +185,15 @@ export interface ProductCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogVersion'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CategoryCode'
+       *   display name: 'CatalogCategory'
        */
-      categoryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      catalogCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +233,33 @@ export interface ProductCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProductName'
+       *   display name: 'OntologyVerificationState'
        */
-      productName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationVersion'
+       */
+      publicationVersion: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceAdapter'
+       */
+      sourceAdapter: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
