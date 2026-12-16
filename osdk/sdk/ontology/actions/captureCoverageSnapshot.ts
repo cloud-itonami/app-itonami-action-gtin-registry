@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace captureCoverageSnapshot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeBrandCount: {
-      displayName: 'ActiveBrandCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    coverageByCategory: {
-      displayName: 'CoverageByCategory';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    capturedAt: {
+      displayName: 'CapturedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    coverageRatio: {
+      displayName: 'CoverageRatio';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,17 +59,29 @@ export namespace captureCoverageSnapshot {
       nullable: false;
       type: 'string';
     };
-    publishedRatio: {
-      displayName: 'PublishedRatio';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
-    snapshotTimestamp: {
-      displayName: 'SnapshotTimestamp';
+    pendingReviews: {
+      displayName: 'PendingReviews';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    publishedEntries: {
+      displayName: 'PublishedEntries';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     totalIdentifiers: {
       displayName: 'TotalIdentifiers';
@@ -86,12 +104,14 @@ export namespace captureCoverageSnapshot {
   };
 
   /**
-   * Generates an immutable point-in-time snapshot of registry coverage metrics across all active brands and identifiers.
+   * Captures a point-in-time coverage snapshot of registry metrics.
    */
   export interface Params {
-    readonly activeBrandCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly coverageByCategory?: ActionParam.PrimitiveType<'string'> | null;
+    readonly capturedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly coverageRatio?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,9 +123,13 @@ export namespace captureCoverageSnapshot {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly publishedRatio: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly snapshotTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly pendingReviews?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly publishedEntries: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly totalIdentifiers: ActionParam.PrimitiveType<'integer'>;
 
@@ -117,7 +141,7 @@ export namespace captureCoverageSnapshot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generates an immutable point-in-time snapshot of registry coverage metrics across all active brands and identifiers.
+     * Captures a point-in-time coverage snapshot of registry metrics.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: captureCoverageSnapshot.Params,
@@ -132,21 +156,24 @@ export namespace captureCoverageSnapshot {
 }
 
 /**
- * Generates an immutable point-in-time snapshot of registry coverage metrics across all active brands and identifiers.
+ * Captures a point-in-time coverage snapshot of registry metrics.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [activeBrandCount]
- * @param {ActionParam.PrimitiveType<"string">} [coverageByCategory]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} capturedAt
+ * @param {ActionParam.PrimitiveType<"double">} [coverageRatio]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} publishedRatio
- * @param {ActionParam.PrimitiveType<"timestamp">} snapshotTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [pendingReviews]
+ * @param {ActionParam.PrimitiveType<"integer">} publishedEntries
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} totalIdentifiers
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace captureCoverageSnapshot {
 export interface captureCoverageSnapshot extends ActionDefinition<captureCoverageSnapshot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'captureCoverageSnapshot';
-    description: 'Generates an immutable point-in-time snapshot of registry coverage metrics across all active brands and identifiers.';
+    description: 'Captures a point-in-time coverage snapshot of registry metrics.';
     displayName: 'Capture Coverage Snapshot';
     modifiedEntities: {
       CoverageSnapshot: {

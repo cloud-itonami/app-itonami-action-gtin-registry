@@ -5,6 +5,8 @@ import type { BrandRegistryEntry } from './BrandRegistryEntry.js';
 import type { ProductCatalogEntry } from './ProductCatalogEntry.js';
 import type { QualityReviewRecord } from './QualityReviewRecord.js';
 import type { IdentifierRegistryActor } from './IdentifierRegistryActor.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,6 +22,7 @@ import type {
 
 export namespace TradeItemIdentity {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -27,20 +30,30 @@ export namespace TradeItemIdentity {
     | 'governanceStatus'
     | 'gtinCode'
     | 'identifierFormat'
-    | 'lastModifiedAt'
-    | 'normalizedChecksum'
+    | 'isValidated'
+    | 'normalizedAt'
+    | 'ontologyVerificationState'
     | 'registrationStatus'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly catalogEntry: $SingleLinkAccessor<ProductCatalogEntry>;
-    readonly operatingActor: $SingleLinkAccessor<IdentifierRegistryActor>;
-    readonly owningBrand: $SingleLinkAccessor<BrandRegistryEntry>;
-    readonly qualityReviews: $SingleLinkAccessor<QualityReviewRecord>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly catalogEntries: ProductCatalogEntry.ObjectSet;
+    readonly managingActor: $SingleLinkAccessor<IdentifierRegistryActor>;
+    readonly qualityReviews: QualityReviewRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly tradeItemIds: BrandRegistryEntry.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,21 +99,33 @@ export namespace TradeItemIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'IsValidated'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly isValidated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NormalizedChecksum'
+     *   display name: 'NormalizedAt'
      */
-    readonly normalizedChecksum: $PropType['string'] | undefined;
+    readonly normalizedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegistrationStatus'
      */
     readonly registrationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +168,7 @@ export interface TradeItemIdentity extends $ObjectTypeDefinition {
     strictProps: TradeItemIdentity.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TradeItemIdentity';
-    description: 'A governed GTIN/JAN/UPC/EAN identifier record representing a single trade-item identity within the registry.';
+    description: 'A governed GTIN/JAN/UPC/EAN identifier record with normalization state and registry lifecycle.';
     displayName: 'Trade Item Identity';
     icon: {
       type: 'blueprint';
@@ -152,21 +177,29 @@ export interface TradeItemIdentity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogEntry: $ObjectMetadata.Link<ProductCatalogEntry, false>;
-      operatingActor: $ObjectMetadata.Link<IdentifierRegistryActor, false>;
-      owningBrand: $ObjectMetadata.Link<BrandRegistryEntry, false>;
-      qualityReviews: $ObjectMetadata.Link<QualityReviewRecord, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      catalogEntries: $ObjectMetadata.Link<ProductCatalogEntry, true>;
+      managingActor: $ObjectMetadata.Link<IdentifierRegistryActor, false>;
+      qualityReviews: $ObjectMetadata.Link<QualityReviewRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      tradeItemIds: $ObjectMetadata.Link<BrandRegistryEntry, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,21 +245,33 @@ export interface TradeItemIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'IsValidated'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isValidated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NormalizedChecksum'
+       *   display name: 'NormalizedAt'
        */
-      normalizedChecksum: $PropertyDef<'string', 'nullable', 'single'>;
+      normalizedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegistrationStatus'
        */
       registrationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

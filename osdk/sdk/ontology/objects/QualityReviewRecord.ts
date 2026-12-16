@@ -17,24 +17,33 @@ import type {
 
 export namespace QualityReviewRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAutomated'
-    | 'reviewCompletedAt'
-    | 'reviewerNotes'
-    | 'reviewScore'
-    | 'reviewVerdict'
+    | 'ontologyVerificationState'
+    | 'qualityScore'
+    | 'repositoryAnchorId'
+    | 'reviewerId'
+    | 'reviewNotes'
+    | 'reviewStatus'
+    | 'reviewTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly reviewedTradeItemIdentity: TradeItemIdentity.ObjectSet;
+    readonly tradeItem: $SingleLinkAccessor<TradeItemIdentity>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +77,45 @@ export namespace QualityReviewRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsAutomated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isAutomated: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewCompletedAt'
+     *   display name: 'QualityScore'
      */
-    readonly reviewCompletedAt: $PropType['timestamp'] | undefined;
+    readonly qualityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerNotes'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewerNotes: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewScore'
+     *   display name: 'ReviewerId'
      */
-    readonly reviewScore: $PropType['double'] | undefined;
+    readonly reviewerId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewVerdict'
+     *   display name: 'ReviewNotes'
      */
-    readonly reviewVerdict: $PropType['string'] | undefined;
+    readonly reviewNotes: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewStatus'
+     */
+    readonly reviewStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewTimestamp'
+     */
+    readonly reviewTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface QualityReviewRecord extends $ObjectTypeDefinition {
     strictProps: QualityReviewRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'QualityReviewRecord';
-    description: 'A quality-assurance review artifact that tracks the validation and approval state of a trade-item identity submission.';
+    description: 'A quality review record for a trade-item identity submission.';
     displayName: 'Quality Review Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface QualityReviewRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reviewedTradeItemIdentity: $ObjectMetadata.Link<TradeItemIdentity, true>;
+      tradeItem: $ObjectMetadata.Link<TradeItemIdentity, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +218,45 @@ export interface QualityReviewRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAutomated'
+       *   display name: 'OntologyVerificationState'
        */
-      isAutomated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewCompletedAt'
+       *   display name: 'QualityScore'
        */
-      reviewCompletedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      qualityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerNotes'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewerNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewScore'
+       *   display name: 'ReviewerId'
        */
-      reviewScore: $PropertyDef<'double', 'nullable', 'single'>;
+      reviewerId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewVerdict'
+       *   display name: 'ReviewNotes'
        */
-      reviewVerdict: $PropertyDef<'string', 'nullable', 'single'>;
+      reviewNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewStatus'
+       */
+      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewTimestamp'
+       */
+      reviewTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

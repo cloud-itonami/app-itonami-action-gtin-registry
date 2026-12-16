@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitQualityReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,35 +47,47 @@ export namespace submitQualityReview {
       nullable: false;
       type: 'string';
     };
-    isAutomated: {
-      displayName: 'IsAutomated';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    reviewCompletedAt: {
-      displayName: 'ReviewCompletedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    reviewerNotes: {
-      displayName: 'ReviewerNotes';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    reviewScore: {
-      displayName: 'ReviewScore';
+    qualityScore: {
+      displayName: 'QualityScore';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
     };
-    reviewVerdict: {
-      displayName: 'ReviewVerdict';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewerId: {
+      displayName: 'ReviewerId';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    reviewNotes: {
+      displayName: 'ReviewNotes';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewStatus: {
+      displayName: 'ReviewStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    reviewTimestamp: {
+      displayName: 'ReviewTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +104,11 @@ export namespace submitQualityReview {
   };
 
   /**
-   * Initiates or completes a quality review for a trade-item identity, computing the review score and recording the verdict.
+   * Submits a quality review for a trade-item identity with scoring and notes.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +119,19 @@ export namespace submitQualityReview {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAutomated?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewCompletedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly qualityScore?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly reviewerNotes: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewScore: ActionParam.PrimitiveType<'double'>;
+    readonly reviewerId: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewVerdict: ActionParam.PrimitiveType<'string'>;
+    readonly reviewNotes?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly reviewTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace submitQualityReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates or completes a quality review for a trade-item identity, computing the review score and recording the verdict.
+     * Submits a quality review for a trade-item identity with scoring and notes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitQualityReview.Params,
@@ -132,29 +156,32 @@ export namespace submitQualityReview {
 }
 
 /**
- * Initiates or completes a quality review for a trade-item identity, computing the review score and recording the verdict.
+ * Submits a quality review for a trade-item identity with scoring and notes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAutomated]
- * @param {ActionParam.PrimitiveType<"timestamp">} [reviewCompletedAt]
- * @param {ActionParam.PrimitiveType<"string">} reviewerNotes
- * @param {ActionParam.PrimitiveType<"double">} reviewScore
- * @param {ActionParam.PrimitiveType<"string">} reviewVerdict
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} [qualityScore]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} reviewerId
+ * @param {ActionParam.PrimitiveType<"string">} [reviewNotes]
+ * @param {ActionParam.PrimitiveType<"string">} reviewStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} reviewTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitQualityReview extends ActionDefinition<submitQualityReview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitQualityReview';
-    description: 'Initiates or completes a quality review for a trade-item identity, computing the review score and recording the verdict.';
+    description: 'Submits a quality review for a trade-item identity with scoring and notes.';
     displayName: 'Submit Quality Review';
     modifiedEntities: {
       QualityReviewRecord: {

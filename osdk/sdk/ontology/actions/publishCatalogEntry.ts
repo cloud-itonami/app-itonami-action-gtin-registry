@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishCatalogEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    catalogVersion: {
-      displayName: 'CatalogVersion';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
-    categoryCode: {
-      displayName: 'CategoryCode';
+    catalogCategory: {
+      displayName: 'CatalogCategory';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,17 +59,35 @@ export namespace publishCatalogEntry {
       nullable: true;
       type: 'boolean';
     };
-    productName: {
-      displayName: 'ProductName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publicationVersion: {
+      displayName: 'PublicationVersion';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     publishedAt: {
       displayName: 'PublishedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceAdapter: {
+      displayName: 'SourceAdapter';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,12 @@ export namespace publishCatalogEntry {
   };
 
   /**
-   * Marks a product catalog entry as published, incrementing its version and propagating to downstream consumers.
+   * Publishes a product catalog entry from a validated trade-item identity.
    */
   export interface Params {
-    readonly catalogVersion: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly categoryCode: ActionParam.PrimitiveType<'string'>;
+    readonly catalogCategory: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +123,15 @@ export namespace publishCatalogEntry {
 
     readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly productName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly publicationVersion: ActionParam.PrimitiveType<'integer'>;
+
+    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceAdapter?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace publishCatalogEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a product catalog entry as published, incrementing its version and propagating to downstream consumers.
+     * Publishes a product catalog entry from a validated trade-item identity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishCatalogEntry.Params,
@@ -132,29 +156,32 @@ export namespace publishCatalogEntry {
 }
 
 /**
- * Marks a product catalog entry as published, incrementing its version and propagating to downstream consumers.
+ * Publishes a product catalog entry from a validated trade-item identity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} catalogVersion
- * @param {ActionParam.PrimitiveType<"string">} categoryCode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} catalogCategory
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"string">} productName
- * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} publicationVersion
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sourceAdapter]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishCatalogEntry extends ActionDefinition<publishCatalogEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishCatalogEntry';
-    description: 'Marks a product catalog entry as published, incrementing its version and propagating to downstream consumers.';
+    description: 'Publishes a product catalog entry from a validated trade-item identity.';
     displayName: 'Publish Catalog Entry';
     modifiedEntities: {
       ProductCatalogEntry: {

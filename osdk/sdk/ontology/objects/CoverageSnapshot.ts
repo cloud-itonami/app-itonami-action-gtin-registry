@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BrandRegistryEntry } from './BrandRegistryEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +16,43 @@ import type {
 
 export namespace CoverageSnapshot {
   export type PropertyKeys =
-    | 'activeBrandCount'
-    | 'coverageByCategory'
+    | 'canonicalTargetId'
+    | 'capturedAt'
+    | 'coverageRatio'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'publishedRatio'
-    | 'snapshotTimestamp'
+    | 'ontologyVerificationState'
+    | 'pendingReviews'
+    | 'publishedEntries'
+    | 'repositoryAnchorId'
     | 'totalIdentifiers'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly coveredBrandEntries: BrandRegistryEntry.ObjectSet;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveBrandCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeBrandCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoverageByCategory'
+     *   display name: 'CapturedAt'
      */
-    readonly coverageByCategory: $PropType['string'] | undefined;
+    readonly capturedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageRatio'
+     */
+    readonly coverageRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +86,27 @@ export namespace CoverageSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'PublishedRatio'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publishedRatio: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotTimestamp'
+     *   display name: 'PendingReviews'
      */
-    readonly snapshotTimestamp: $PropType['timestamp'] | undefined;
+    readonly pendingReviews: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublishedEntries'
+     */
+    readonly publishedEntries: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +155,7 @@ export interface CoverageSnapshot extends $ObjectTypeDefinition {
     strictProps: CoverageSnapshot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CoverageSnapshot';
-    description: 'An immutable point-in-time snapshot measuring registry coverage across brands, categories, and identifiers.';
+    description: 'A point-in-time snapshot of registry coverage metrics across identifiers and catalog entries.';
     displayName: 'Coverage Snapshot';
     icon: {
       type: 'blueprint';
@@ -146,14 +164,12 @@ export interface CoverageSnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      coveredBrandEntries: $ObjectMetadata.Link<BrandRegistryEntry, true>;
-    };
+    links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
@@ -161,15 +177,21 @@ export interface CoverageSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveBrandCount'
+       *   display name: 'CanonicalTargetId'
        */
-      activeBrandCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoverageByCategory'
+       *   display name: 'CapturedAt'
        */
-      coverageByCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageRatio'
+       */
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +225,27 @@ export interface CoverageSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublishedRatio'
+       *   display name: 'OntologyVerificationState'
        */
-      publishedRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotTimestamp'
+       *   display name: 'PendingReviews'
        */
-      snapshotTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      pendingReviews: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublishedEntries'
+       */
+      publishedEntries: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerTradeItemIdentity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,14 +59,20 @@ export namespace registerTradeItemIdentity {
       nullable: false;
       type: 'string';
     };
-    lastModifiedAt: {
-      displayName: 'LastModifiedAt';
+    isValidated: {
+      displayName: 'IsValidated';
       multiplicity: false;
       nullable: true;
+      type: 'boolean';
+    };
+    normalizedAt: {
+      displayName: 'NormalizedAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
     };
-    normalizedChecksum: {
-      displayName: 'NormalizedChecksum';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -68,7 +80,13 @@ export namespace registerTradeItemIdentity {
     registrationStatus: {
       displayName: 'RegistrationStatus';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,9 +104,11 @@ export namespace registerTradeItemIdentity {
   };
 
   /**
-   * Creates a new trade-item identity record in draft status, validates the GTIN checksum, and associates it with a brand registry entry.
+   * Registers a new GTIN/JAN/UPC/EAN trade-item identity with normalization and validation.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,11 +123,15 @@ export namespace registerTradeItemIdentity {
 
     readonly identifierFormat: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isValidated?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly normalizedChecksum?: ActionParam.PrimitiveType<'string'> | null;
+    readonly normalizedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly registrationStatus: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registrationStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerTradeItemIdentity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new trade-item identity record in draft status, validates the GTIN checksum, and associates it with a brand registry entry.
+     * Registers a new GTIN/JAN/UPC/EAN trade-item identity with normalization and validation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerTradeItemIdentity.Params,
@@ -132,12 +156,13 @@ export namespace registerTradeItemIdentity {
 }
 
 /**
- * Creates a new trade-item identity record in draft status, validates the GTIN checksum, and associates it with a brand registry entry.
+ * Registers a new GTIN/JAN/UPC/EAN trade-item identity with normalization and validation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -145,16 +170,18 @@ export namespace registerTradeItemIdentity {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} gtinCode
  * @param {ActionParam.PrimitiveType<"string">} identifierFormat
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
- * @param {ActionParam.PrimitiveType<"string">} [normalizedChecksum]
- * @param {ActionParam.PrimitiveType<"string">} registrationStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isValidated]
+ * @param {ActionParam.PrimitiveType<"timestamp">} normalizedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [registrationStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerTradeItemIdentity extends ActionDefinition<registerTradeItemIdentity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerTradeItemIdentity';
-    description: 'Creates a new trade-item identity record in draft status, validates the GTIN checksum, and associates it with a brand registry entry.';
+    description: 'Registers a new GTIN/JAN/UPC/EAN trade-item identity with normalization and validation.';
     displayName: 'Register Trade Item Identity';
     modifiedEntities: {
       TradeItemIdentity: {
